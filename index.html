@@ -395,9 +395,13 @@
           //Calculate word count for each section and accumulate the total
           const IntroductionCount = displayWordCount("Introduction_InText");
           const AnalysisCount = displayWordCount("How does AR navigation work?_InText");
+          const AnalysisCount1 = displayWordCount("What does the research suggest?_InText");
+          const AnalysisCount2 = displayWordCount("Benefits and automotive uses_InText");
+          const AnalysisCount3 = displayWordCount("Safety and limitations_InText");
+          const AnalysisCount4 = displayWordCount("Conclusion_InText");
       
           // Calculate the sum of all selected sections
-          const totalWordCount = IntroductionCount + AnalysisCount;
+          const totalWordCount = IntroductionCount + AnalysisCount + AnalysisCount1 + AnalysisCount2 + AnalysisCount3 + AnalysisCount4;
       
           //Display the total word count
           document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
