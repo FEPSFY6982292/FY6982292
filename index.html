@@ -322,92 +322,92 @@
               }
       </script>
   
-<!-- /////////////////// -->
-<!-- /// Adding last update /// -->
-<!-- /////////////////// -->
-
-<div id="last-updated">Loading last update time...</div>
-
-<!-- Verify Button -->
-<button onclick="verifyLastUpdateTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-  Verify Last Modified Time
-</button>
-
-<script>
-  async function getLastUpdatedTime() {
-    const display = document.getElementById('last-updated');
-    const url = 'https://api.github.com/repos/FEPSFY6982292/FY6982292/commits?path=index.html&per_page=1';
-
-    try {
-      const response = await fetch(url, {
-        headers: { Accept: 'application/vnd.github+json' }
-      });
-
-      if (!response.ok) {
-        throw new Error(`GitHub API error: ${response.status} ${response.statusText}`);
-      }
-
-      const commits = await response.json();
-
-      if (!commits.length) {
-        display.textContent = 'No commits found for index.html.';
-        return;
-      }
-
-      const date = commits[0].commit.committer?.date
-        || commits[0].commit.author?.date;
-
-      display.textContent = `Last Modified Time: ${new Date(date).toLocaleString()}`;
-    } catch (error) {
-      console.error('Error fetching the last update time:', error);
-      display.textContent = `Could not fetch the update time: ${error.message}`;
-    }
-  }
-
-  getLastUpdatedTime();
-</script>
-
-
-<!-- /////////////////// -->
-<!-- /// Word Count function /// -->
-<!-- /////////////////// -->
-
-<!-- Placeholder for total word count -->
-<p id="totalWordCount"></p>
-<script>
-  // Function to calculate and display word count for a specified section
-  function displayWordCount(sectionId, outputId) {
-    // Get the text content from the specified section
-    const text = document.getElementById(sectionId).textContent;
-
-    //Split text into words based on spaces and filter out any empty strings
-    const wordArray = text.trim().split(/\s+/);
-
-    // Count the words
-    const wordCount = wordArray.length;
-
-    // Return the word count for summing purposes
-    return wordCount;
-  }
-
-  // Function to calculate and display total word count from selected sections
-  function displayTotalWordCount() {
-    //Calculate word count for each section and accumulate the total
-    const IntroductionCount = displayWordCount("Introduction_InText");
-    const AnalysisCount = displayWordCount("Analysis_InText");
-
-    // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount;
-
-    //Display the total word count
-    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
-  }
-
-  // Run the function for specific sections and display total count when the page loads
-  window.onload = displayTotalWordCount;
-</script>
-    </body>
-  
-  
+      <!-- /////////////////// -->
+      <!-- /// Adding last update /// -->
+      <!-- /////////////////// -->
+      
+      <div id="last-updated">Loading last update time...</div>
+      
+      <!-- Verify Button -->
+      <button onclick="verifyLastUpdateTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+        Verify Last Modified Time
+      </button>
+      
+      <script>
+        async function getLastUpdatedTime() {
+          const display = document.getElementById('last-updated');
+          const url = 'https://api.github.com/repos/FEPSFY6982292/FY6982292/commits?path=index.html&per_page=1';
+      
+          try {
+            const response = await fetch(url, {
+              headers: { Accept: 'application/vnd.github+json' }
+            });
+      
+            if (!response.ok) {
+              throw new Error(`GitHub API error: ${response.status} ${response.statusText}`);
+            }
+      
+            const commits = await response.json();
+      
+            if (!commits.length) {
+              display.textContent = 'No commits found for index.html.';
+              return;
+            }
+      
+            const date = commits[0].commit.committer?.date
+              || commits[0].commit.author?.date;
+      
+            display.textContent = `Last Modified Time: ${new Date(date).toLocaleString()}`;
+          } catch (error) {
+            console.error('Error fetching the last update time:', error);
+            display.textContent = `Could not fetch the update time: ${error.message}`;
+          }
+        }
+      
+        getLastUpdatedTime();
+      </script>
+      
+      
+      <!-- /////////////////// -->
+      <!-- /// Word Count function /// -->
+      <!-- /////////////////// -->
+      
+      <!-- Placeholder for total word count -->
+      <p id="totalWordCount"></p>
+      <script>
+        // Function to calculate and display word count for a specified section
+        function displayWordCount(sectionId, outputId) {
+          // Get the text content from the specified section
+          const text = document.getElementById(sectionId).textContent;
+      
+          //Split text into words based on spaces and filter out any empty strings
+          const wordArray = text.trim().split(/\s+/);
+      
+          // Count the words
+          const wordCount = wordArray.length;
+      
+          // Return the word count for summing purposes
+          return wordCount;
+        }
+      
+        // Function to calculate and display total word count from selected sections
+        function displayTotalWordCount() {
+          //Calculate word count for each section and accumulate the total
+          const IntroductionCount = displayWordCount("Introduction_InText");
+          const AnalysisCount = displayWordCount("Analysis_InText");
+      
+          // Calculate the sum of all selected sections
+          const totalWordCount = IntroductionCount + AnalysisCount;
+      
+          //Display the total word count
+          document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+        }
+      
+        // Run the function for specific sections and display total count when the page loads
+        window.onload = displayTotalWordCount;
+      </script>
+      </body>
+        
+        
 
 </html>
