@@ -268,24 +268,6 @@
       </pre>
       </p>
   
-      <button id = "colorButton">Click me to change colour</button>
-  
-      <script>
-        //Get a reference to the button element
-        var button = documnet.getElementByld("colorButton");
-  
-        //Function to change the button color
-        function changeColor() {
-          //Generate a random color (hexadecimal)
-          var randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
-  
-          //Set the button's background color to the random color
-          button.style.backgroundColor = randomColor;
-        }
-  
-        //Add a click event listener to the button
-        button.addEventListener("click",changeColor);
-      </script>
       
       
       <head>
@@ -308,29 +290,7 @@
         //Add a click event listener to the button
         button.addEventListener("click", showAlert);
       </script>
-  
-      <head>
-        <title>Random Number Generator</title>
-      </head>
-        <button id = "generateButton">Generate Random Number</button>
-        <p id = "randomNumber"></p>
-  
-        <script>
-          // Get a reference to the button and paragraph
-          var button = document.getElementById("generateButton");
-          var paragraph = document.getElementById("randomNumber");
-  
-          // Function to generate and display a random number
-          function generateRandomNUmber() {
-              var randomNumber = Math.floor(Math.random() * 10) + 1;
-              paragraph.textContent = "Random Number: " + randomNumber;
-          }
-  
-          // Add a click event listener to the button
-          button.addEventListener("click", generateRandomNumber);
-        </script>
     
-      
     <head>
       <title>My Daily Activites</title>
       <script type = "text/javascript" src = https://www.gstatic.com/charts/loader.js></script>
@@ -414,9 +374,6 @@
 
 <!-- Placeholder for total word count -->
 <p id="totalWordCount"></p>
-
-<hr>
-
 <script>
   // Function to calculate and display word count for a specified section
   function displayWordCount(sectionId, outputId) {
