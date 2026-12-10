@@ -145,7 +145,7 @@
     </pre>
       
     Table 1: Comparison of studies on AR navigation and wayfinding
-    <table>
+    <table id="Table1">
       <tr>
         <th>Study</th>
         <th>Participants and Task</th>
@@ -204,7 +204,7 @@
     </pre>
 
     Table 2: Potential value and conditions for useful in-car AR.
-    <table>
+    <table id="Table2">
       <tr>
         <th>£ Cost of repairs</th>
         <th>Lifespan of repairs</th>
@@ -400,9 +400,11 @@
             displayWordCount("Benefits and automotive uses_InText") + 
             displayWordCount("Safety and limitations_InText") + 
             displayWordCount("Conclusion_InText");
-      
+          const TablesCount = 
+            displayWordCount("Table1") +
+            displayWordCount("Table2");
           // Calculate the sum of all selected sections
-          const totalWordCount = IntroductionCount + AnalysisCount;
+          const totalWordCount = IntroductionCount + AnalysisCount + TablesCount;
       
           //Display the total word count
           document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
